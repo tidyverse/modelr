@@ -19,3 +19,14 @@ test_that("crossv_kfold() and crossv_mc() return tibbles", {
   out <- crossv_mc(mtcars, 5)
   expect_s3_class(out, "tbl_df")
 })
+
+test_that("crossv_loo() returns a 0-row result for 0-row data", {
+  out <- crossv_loo(mtcars[0, ])
+  expect_equal(nrow(out), 0)
+  expect_named(out, ".id")
+})
+
+test_that("crossv_loo() uses character .id", {
+  out <- crossv_loo(mtcars)
+  expect_type(out$.id, "character")
+})

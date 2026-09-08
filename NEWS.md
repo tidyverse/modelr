@@ -1,5 +1,8 @@
 # modelr (development version)
 
+* `crossv_loo()` now works with zero-row data and returns a character `.id`
+  column, consistent with `crossv_kfold()` and `crossv_mc()`.
+
 # modelr 0.1.11
 
 * Fixes for R CMD check
