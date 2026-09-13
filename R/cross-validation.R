@@ -85,7 +85,7 @@ crossv_loo <- function(data, id = ".id") {
   }
 
   cols <- purrr::transpose(purrr::map(fold_idx, fold))
-  cols[[id]] <- 1:n
+  cols[[id]] <- id(n)
 
   tibble::as_tibble(cols)
 }
